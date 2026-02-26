@@ -86,6 +86,32 @@ export AZURE_DOC_INTELLIGENCE_ENDPOINT="https://your-resource.cognitiveservices.
 export AZURE_DOC_INTELLIGENCE_KEY="your-key-here"
 ```
 
+## Generating Synthetic Test Data
+
+The repository includes a script to generate synthetic test PDFs with various types of defects. This is useful for testing the validator without needing real documents.
+
+### Generate test PDFs
+
+```bash
+python scripts/generate_test_pdfs.py --output-dir test_data/generated
+```
+
+This creates 5 test scenarios in `test_data/generated/`:
+
+1. **Scenario 1 - Checkboxes**: Filled/unfilled states, misaligned checkmarks, different checkbox styles
+2. **Scenario 2 - Signatures**: Present vs. missing signatures
+3. **Scenario 3 - Text Fields**: Text clipping, overflow, font size differences, alignment issues
+4. **Scenario 4 - Tables**: Structured data with misaligned cells and content
+5. **Scenario 5 - Comprehensive**: Multiple defect types combined in a single form
+
+Each scenario includes:
+- `scenario_N_*_reference.pdf` - The correct/expected version
+- `scenario_N_*_candidate.pdf` - Version with intentional defects
+
+### Using generated test data
+
+The generated PDFs are located in `test_data/generated/` and are pre-configured in the notebook. Simply run all cells to validate against Scenario 5 (comprehensive test), or modify the paths to test other scenarios.
+
 ## Usage
 
 ### 1. Start Jupyter Notebook
@@ -177,8 +203,12 @@ pdf-layout-validator/
 ├── requirements.md              # Original requirements document
 ├── solution-approach.md         # Technical approach and rationale
 ├── README.md                    # This file
-└── defects_report.csv          # Generated after running validation
-└── defects_report.json         # Generated after running validation
+├── defects_report.csv          # Generated after running validation
+├── defects_report.json         # Generated after running validation
+├── scripts/
+│   └── generate_test_pdfs.py   # Generate synthetic test PDFs
+└── test_data/
+    └── generated/               # Synthetic test PDFs (reference & candidate pairs)
 ```
 
 ## License
