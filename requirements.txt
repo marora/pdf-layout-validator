@@ -1,0 +1,30 @@
+# PDF Layout Validator - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# IMPORTANT: System Dependencies Required
+# Before installing Python packages, install poppler-utils:
+#   Ubuntu/Debian: sudo apt-get install -y poppler-utils
+#   macOS: brew install poppler
+#   Windows: Download from https://github.com/oschwartz10612/poppler-windows/releases
+
+# Core PDF processing
+PyMuPDF>=1.23.0              # PDF parsing and text extraction (provides 'fitz' module)
+pdf2image>=1.16.0            # Convert PDF to images (requires poppler-utils system package)
+Pillow>=10.0.0               # Image processing
+
+# Data analysis and visualization
+pandas>=2.0.0                # Data manipulation and reporting
+matplotlib>=3.7.0            # Visualization and defect overlays
+
+# Azure integration (optional)
+azure-ai-documentintelligence>=1.0.0b1  # Azure Document Intelligence API
+python-dotenv>=1.0.0         # Environment variable management
+
+# Jupyter notebook support
+jupyter>=1.0.0               # Jupyter infrastructure
+notebook>=7.0.0              # Jupyter Notebook interface
+ipykernel>=7.0.0             # Jupyter kernel
+ipywidgets>=8.0.0            # Interactive widgets
+
+# Dataset utilities (optional - for scripts/download_datasets.py)
+datasets>=2.14.0             # Hugging Face datasets for downloading test data

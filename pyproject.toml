@@ -1,0 +1,27 @@
+[project]
+name = "pdf-layout-validator"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "azure-ai-documentintelligence>=1.0.2",
+    "black>=26.1.0",
+    "ipykernel>=7.2.0",
+    "ipywidgets>=8.1.8",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.8",
+    "notebook>=7.5.3",
+    "pandas>=3.0.0",
+    "pdf2image>=1.17.0",
+    "pillow>=12.1.1",
+    "pymupdf>=1.27.1",
+    "pytest>=9.0.2",
+    "python-dotenv>=1.0.0",
+    "reportlab>=4.0.0",
+    "tqdm>=4.67.3",
+]
+
+[project.optional-dependencies]
+datasets = [
+    "datasets>=2.14.0",
+]
