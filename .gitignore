@@ -46,6 +46,7 @@ ENV/
 defects_report.csv
 defects_report.json
 *.log
+RETROSPECTIVE.md
 
 # OS
 .DS_Store

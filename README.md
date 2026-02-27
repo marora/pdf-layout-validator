@@ -1,220 +1,143 @@
-# PDF Layout Validator
+---
+title: PDF Layout Validator
+description: Compare reference and candidate PDFs to detect layout and formatting defects.
+author: Testing Automation Team
+ms.date: 2026-02-27
+ms.topic: overview
+keywords:
+    - pdf
+    - validation
+    - layout
+    - testing
+estimated_reading_time: 8
+---
+
+## Overview
 
 Automated validation of PDF layout and formatting defects by comparing candidate PDFs against reference PDFs.
 
-## Features
+## Scope and defect types
 
-This validator detects the following types of defects:
+The validator detects layout and formatting issues only. It does not validate document content or business meaning.
 
-- **Position Misalignment** - Elements that have shifted from their expected positions
-- **Checkbox State Mismatches** - Checkboxes that are checked/unchecked incorrectly
-- **Signature Issues** - Missing or extra signatures
-- **Text Clipping/Wrapping/Overflow** - Text that doesn't fit properly in its container
-- **Text/Field Overlaps** - Elements that overlap when they shouldn't
-- **Font Attribute Differences** - Font name, size, or style mismatches
-- **Empty Required Fields** - Fields that should contain data but are empty
-- **Center-Alignment Issues** - Elements that should be center-aligned but aren't
+* Position misalignment
+* Checkbox state mismatches
+* Signature presence or absence
+* Text clipping, wrapping, or overflow
+* Text or field overlaps
+* Font name, size, or style differences
+* Empty required fields
+* Center-alignment issues
 
-## Architecture
+## Quickstart
 
-The solution uses a combination of:
+1. Install poppler for PDF rendering.
+2. Create and activate a virtual environment.
+3. Install dependencies.
+4. Verify installation.
+5. Open the notebook and run all cells.
 
-- **Azure AI Document Intelligence** - Extracts high-level elements (paragraphs, tables, checkboxes, signatures)
-- **PyMuPDF** - Extracts precise font-level details and exact text-span coordinates
-- **Jupyter Notebook** - Provides interactive development, visual debugging, and inline reporting
-
-## Prerequisites
-
-- Python 3.10 or higher
-- `uv` package manager (recommended) or `pip`
-- poppler-utils (for pdf2image - converts PDFs to images for visualization)
-- Azure subscription with Document Intelligence resource (optional, for advanced checkbox/signature detection)
+```bash
+sudo apt-get update && sudo apt-get install -y poppler-utils
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python test_installation.py
+jupyter notebook pdf_layout_validator.ipynb
+```
 
 ## Installation
 
-### 1. Install system dependencies (poppler)
+### System dependencies
 
-**Ubuntu/Debian:**
+**Ubuntu/Debian**
+
 ```bash
 sudo apt-get update && sudo apt-get install -y poppler-utils
 ```
 
-**macOS:**
+**macOS**
+
 ```bash
 brew install poppler
 ```
 
-**Windows:**
-Download from: https://github.com/oschwartz10612/poppler-windows/releases
+**Windows**
 
-### 2. Set up Python environment
+Download poppler from <https://github.com/oschwartz10612/poppler-windows/releases> and add the `bin` directory to your PATH.
 
-**Create and activate virtual environment:**
+### Python environment
 
 ```bash
 python -m venv venv
 source venv/bin/activate  # Linux/macOS
-# or
-venv\Scripts\activate  # Windows
-```
-
-### 3. Install Python dependencies
-
-```bash
+venv\Scripts\activate     # Windows
 pip install -r requirements.txt
 ```
 
-## Required Python Packages
-
-| Package | Version | Purpose |
-|---------|---------|----------|
-| **PyMuPDF** | ≥1.23.0 | PDF text extraction with font details (provides `fitz` module) |
-| **pandas** | ≥2.0.0 | Data manipulation and defect reporting |
-| **matplotlib** | ≥3.7.0 | Visualization and defect overlay rendering |
-| **Pillow** | ≥10.0.0 | Image processing |
-| **pdf2image** | ≥1.16.0 | Convert PDF pages to images (requires poppler) |
-| **azure-ai-documentintelligence** | ≥1.0.0b1 | Azure Document Intelligence API client (optional) |
-| **ipykernel** | Latest | Jupyter kernel support |
-| **ipywidgets** | Latest | Interactive notebook widgets |
-
-### 3. Configure Azure credentials (optional)
-
-If using Azure AI Document Intelligence:
+### Azure configuration (optional)
 
 ```bash
 export AZURE_DOC_INTELLIGENCE_ENDPOINT="https://your-resource.cognitiveservices.azure.com/"
 export AZURE_DOC_INTELLIGENCE_KEY="your-key-here"
 ```
 
-## Generating Synthetic Test Data
+If Azure credentials are not set, the notebook continues in PyMuPDF-only mode.
 
-The repository includes a script to generate synthetic test PDFs with various types of defects. This is useful for testing the validator without needing real documents.
-
-### Generate test PDFs
+## Generate synthetic test PDFs
 
 ```bash
 python scripts/generate_test_pdfs.py --output-dir test_data/generated
 ```
 
-This creates 5 test scenarios in `test_data/generated/`:
+The script creates five scenarios under `test_data/generated/`. Each scenario includes a reference PDF and a candidate PDF with intentional defects.
 
-1. **Scenario 1 - Checkboxes**: Filled/unfilled states, misaligned checkmarks, different checkbox styles
-2. **Scenario 2 - Signatures**: Present vs. missing signatures
-3. **Scenario 3 - Text Fields**: Text clipping, overflow, font size differences, alignment issues
-4. **Scenario 4 - Tables**: Structured data with misaligned cells and content
-5. **Scenario 5 - Comprehensive**: Multiple defect types combined in a single form
+## Use the notebook
 
-Each scenario includes:
-- `scenario_N_*_reference.pdf` - The correct/expected version
-- `scenario_N_*_candidate.pdf` - Version with intentional defects
-
-### Using generated test data
-
-The generated PDFs are located in `test_data/generated/` and are pre-configured in the notebook. Simply run all cells to validate against Scenario 5 (comprehensive test), or modify the paths to test other scenarios.
-
-## Usage
-
-### 1. Start Jupyter Notebook
-
-```bash
-jupyter notebook
-```
-
-### 2. Open the validator notebook
-
-Navigate to `pdf_layout_validator.ipynb` in the Jupyter interface.
-
-### 3. Configure paths
-
-In Cell 1, update the PDF paths:
+1. Open `pdf_layout_validator.ipynb`.
+2. Update the paths in Cell 1.
+3. Adjust tolerances if needed.
+4. Run all cells.
 
 ```python
 REFERENCE_PDF_PATH = "path/to/reference.pdf"
 CANDIDATE_PDF_PATH = "path/to/candidate.pdf"
+POSITION_TOLERANCE_PX = 5
+FONT_SIZE_TOLERANCE_PT = 1
+CENTER_ALIGNMENT_TOLERANCE_PX = 10
 ```
 
-### 4. Adjust tolerance thresholds (optional)
+## Outputs
 
-```python
-POSITION_TOLERANCE_PX = 5           # Position tolerance in pixels
-FONT_SIZE_TOLERANCE_PT = 1          # Font size tolerance in points
-CENTER_ALIGNMENT_TOLERANCE_PX = 10  # Center alignment tolerance
-```
-
-### 5. Run all cells
-
-Use "Run All" from the Cell menu, or execute cells sequentially with Shift+Enter.
-
-## Output
-
-The notebook generates:
-
-1. **Console summary** - Statistics about detected defects by type and page
-2. **Detailed defect table** - Complete list of all defects with metadata
-3. **Visual overlay** - PDF page images with defects highlighted in different colors
-4. **Exported reports**:
-   - `defects_report.csv` - Tabular format for analysis
-   - `defects_report.json` - Structured format for programmatic consumption
-
-## Defect Color Legend
-
-When viewing the visual overlay:
-
-- **RED** - Position misalignment
-- **ORANGE** - Checkbox state mismatch
-- **YELLOW** - Text wrapping
-- **PURPLE** - Text clipping
-- **PINK** - Text overlap
-- **BLUE** - Font name mismatch
-- **CYAN** - Font size mismatch
-- **LIGHTBLUE** - Font style mismatch
-- **GREEN** - Empty field
-- **BROWN** - Center-alignment issue
-
-## Scaling Beyond Notebooks
-
-When ready to integrate into CI/CD pipelines:
-
-1. Extract the core functions into a Python package
-2. Create a CLI wrapper using `argparse` or `click`
-3. Run headless with `jupyter nbconvert --execute`
-4. Or build a REST API with Flask/FastAPI
+* Console summary with defect counts
+* Detailed defect table
+* Visual overlay with highlighted defects
+* Exported reports in `defects_report.csv` and `defects_report.json`
 
 ## Troubleshooting
 
-### "Azure credentials not set" warning
+* Azure credentials not set: expected when Azure is not configured.
+* pdf2image errors: confirm poppler is installed and on PATH.
+* Memory pressure on large PDFs: reduce DPI in visualization or limit pages.
 
-This is expected if not using Azure Document Intelligence. The notebook will continue using PyMuPDF only.
+## Project structure
 
-### pdf2image errors
-
-Ensure poppler is installed and accessible in your PATH.
-
-### Memory issues with large PDFs
-
-Process PDFs page-by-page or reduce image DPI in the visualization functions.
-
-## Project Structure
-
-```
+```text
 pdf-layout-validator/
 ├── pdf_layout_validator.ipynb  # Main validation notebook
-├── requirements.txt             # Python dependencies
-├── requirements.md              # Original requirements document
-├── solution-approach.md         # Technical approach and rationale
-├── README.md                    # This file
-├── defects_report.csv          # Generated after running validation
-├── defects_report.json         # Generated after running validation
+├── README.md                   # Project documentation
+├── requirements.txt            # Python dependencies
 ├── scripts/
+│   ├── generate_pdf.py         # Minimal PDF generation example
 │   └── generate_test_pdfs.py   # Generate synthetic test PDFs
 └── test_data/
-    └── generated/               # Synthetic test PDFs (reference & candidate pairs)
+        └── generated/              # Synthetic test PDFs (reference and candidate pairs)
 ```
 
 ## License
 
-Proprietary - Internal use only
+Proprietary. Internal use only.
 
 ## Support
 
-For questions or issues, contact the testing automation team.
+Contact the testing automation team for questions or issues.
